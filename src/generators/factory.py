@@ -5,6 +5,10 @@ from __future__ import annotations
 from typing import Type
 
 from src.generators.base import OTPGeneratorStrategy
+from src.generators.c_glibc_random_generator import CGlibcRandGenerator
+from src.generators.dotnet_random_generator import DotNetSystemRandomGenerator
+from src.generators.java_random_generator import JavaUtilRandomGenerator
+from src.generators.js_v8_random_generator import JavaScriptV8MathRandomGenerator
 from src.generators.python_random_generator import PythonRandomRandintGenerator
 
 
@@ -17,6 +21,10 @@ class OTPGeneratorFactory:
 
     _registry: dict[str, Type[OTPGeneratorStrategy]] = {
         PythonRandomRandintGenerator.ALGORITHM_ID: PythonRandomRandintGenerator,
+        JavaScriptV8MathRandomGenerator.ALGORITHM_ID: JavaScriptV8MathRandomGenerator,
+        JavaUtilRandomGenerator.ALGORITHM_ID: JavaUtilRandomGenerator,
+        DotNetSystemRandomGenerator.ALGORITHM_ID: DotNetSystemRandomGenerator,
+        CGlibcRandGenerator.ALGORITHM_ID: CGlibcRandGenerator,
     }
 
     @classmethod
@@ -68,4 +76,3 @@ class OTPGeneratorFactory:
     def available_algorithms(cls) -> list[str]:
         """Devuelve la lista de identificadores de algoritmos disponibles."""
         return sorted(cls._registry.keys())
-

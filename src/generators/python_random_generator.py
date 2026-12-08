@@ -91,6 +91,8 @@ class PythonRandomRandintGenerator(OTPGeneratorStrategy):
         base_meta = super().get_metadata()
         base_meta.update(
             {
+                "source_language": "Python",
+                "reference_implementation": "CPython random.randint() (Modules/_randommodule.c)",
                 "prng_family": "Mersenne Twister (MT19937)",
                 "cwe_id": "CWE-330",
                 "seed_mode": self._seed_mode,
